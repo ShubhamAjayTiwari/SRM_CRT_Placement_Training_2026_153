@@ -21,3 +21,11 @@ class Solution {
         return -1;
     }
 }
+
+Better Approach
+class Solution {
+    public int majorityElement(int[] nums) {
+        Arrays.sort(nums);
+        return nums[nums.length/2];
+    }
+}
