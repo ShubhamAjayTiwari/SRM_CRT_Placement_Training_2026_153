@@ -199,3 +199,62 @@ class Solution {
         return head;
     }
 }
+
+
+Question - 8 
+Remove duplicates from the LL I
+LeetCode - 83
+Sir's Approach
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+
+        if(head == null){
+            return null;
+        }
+
+        ListNode prev = head;
+        ListNode temp = head.next;
+
+        while(temp != null) {
+            if(temp.val == prev.val) {
+                temp = temp.next;
+                continue;
+            }
+            prev.next = temp;
+            prev = temp;
+            temp = temp.next;
+        }
+        prev.next = null;
+        return head;
+    }
+}
+
+My Approach
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+        if(head==null || head.next == null){
+            return null;
+        }
+        ListNode s = head;
+        ListNode f = head;
+        ListNode prev = head;
+
+        while(f!=null && f.next!=null){
+            f = f.next.next;
+            prev = s;
+            s = s.next;                 
+        }
+        prev.next = s.next;
+        return head;
+    }
+}
